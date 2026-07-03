@@ -1,7 +1,7 @@
 import { system, world, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, GameMode, PlayerPermissionLevel, Entity, Player, Dimension } from "@minecraft/server";
 import { ActionFormData, CustomForm, MessageBox, MessageFormData, ModalFormData, ObservableBoolean, ObservableString } from "@minecraft/server-ui";
 
-///$F
+///Function
 function $FblockTpChecker($subject: Player, $target: string, $fromx: number, $fromy: number, $fromz: number, $fromDim: Dimension) {
     let $blockCheck1 = world.getDimension("minecraft:overworld").getBlock({ x: $fromx + 1, y: $fromy, z: $fromz })?.type.id;
     let $blockCheck2 = world.getDimension("minecraft:overworld").getBlock({ x: $fromx - 1, y: $fromy, z: $fromz })?.type.id;
@@ -203,85 +203,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
                 $newform.button("Status.", ()=>{$newform.close(); system.runTimeout(()=>{$statusForm.show().then(()=>{$newform.show()})}, 1)});
                 $newform.divider();
                 $newform.show();
-                /*$mainForm.show($player).then(r => {
-                    if (r.canceled)
-                        return;
-                    let $selected = r.selection;
-                    switch ($selected) {
-                        case 0:
-                            $netherMenu.show($player).then((r) => {
-                                if (r.canceled)
-                                    return;
-                                let [$mainToggle, $tpToggle, $tpTimer, $msgToggle, $msgTimer, $msg] = r.formValues;
-                                //console.warn($mainToggle, $tpToggle, $tpTimer, $msgToggle, $msgTimer, $msg);
-                                world.setDynamicProperty("dd:isNetherEnabled", Boolean($mainToggle));
-                                world.setDynamicProperty("dd:netherTpToggle", Boolean($tpToggle));
-                                if (!isNaN(Number($tpTimer))) {
-                                    world.setDynamicProperty("dd:netherTimer", Number($tpTimer));
-                                }
-                                else {
-                                    $player.sendMessage("§l[dDisaber]>>§r§c You put text inside the Nether tp timer field.");
-                                }
-                                ;
-                                world.setDynamicProperty("dd:netherMsgToggle", Boolean($msgToggle));
-                                if (!isNaN(Number($msgTimer))) {
-                                    world.setDynamicProperty("dd:netherMsgTimer", Number($msgTimer));
-                                }
-                                else {
-                                    $player.sendMessage("§l[dDisaber]>>§r§c You put text inside the Nether message timer field.");
-                                }
-                                ;
-                                world.setDynamicProperty("dd:netherMsg", String($msg));
-                            });
-                            break;
-                        case 1:
-                            $endMenu.show($player).then((r) => {
-                                if (r.canceled)
-                                    return;
-                                let [$mainToggle, $tpToggle, $tpTimer, $msgToggle, $msgTimer, $msg] = r.formValues;
-                                //console.warn($mainToggle, $tpToggle, $tpTimer, $msgToggle, $msgTimer, $msg);
-                                world.setDynamicProperty("dd:isEndEnabled", Boolean($mainToggle));
-                                world.setDynamicProperty("dd:endTpToggle", Boolean($tpToggle));
-                                if (!isNaN(Number($tpTimer))) {
-                                    world.setDynamicProperty("dd:endTimer", Number($tpTimer));
-                                }
-                                else {
-                                    $player.sendMessage("§l[dDisaber]>>§r§c You put text inside the Nether tp timer field.");
-                                }
-                                ;
-                                world.setDynamicProperty("dd:endMsgToggle", Boolean($msgToggle));
-                                if (!isNaN(Number($msgTimer))) {
-                                    world.setDynamicProperty("dd:endMsgTimer", Number($msgTimer));
-                                }
-                                else {
-                                    $player.sendMessage("§l[dDisaber]>>§r§c You put text inside the Nether message timer field.");
-                                }
-                                ;
-                                world.setDynamicProperty("dd:endMsg", String($msg));
-                            });
-                            break;
-                        case 2:
-                            $statusMenu.show($player).then((r) => {
-                                if (r.canceled || r.selection === 0) { }
-                                ;
-                                if (r.selection === 1 && world.getDynamicProperty("dd:isEndEnabled") === true) {
-                                    let $op_location = $player.location;
-                                    let $op_dimension = $player.dimension;
-                                    let $end_players = world.getDimension("minecraft:the_end").getPlayers();
-                                    $end_players.forEach(n => { n.teleport($op_location, { dimension: $op_dimension }); });
-                                }
-                                ;
-                                if (r.selection === 1 && world.getDynamicProperty("dd:isNetherEnabled") === true) {
-                                    let $op_location = $player.location;
-                                    let $op_dimension = $player.dimension;
-                                    world.getDimension("minecraft:nether").getPlayers().forEach(Player => { Player.teleport($op_location, { dimension: $op_dimension }); });
-                                }
-                                ;
-                            });
-                            break;
-                    }
-                    ;
-                });*/
+                
             });
         }
         else {
@@ -294,21 +216,36 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
     });
 });
 world.afterEvents.worldLoad.subscribe(() => {
-    if (world.getDynamicProperty("dd:version") === undefined || world.getDynamicProperty("dd:version") !== "1.3.0") {
-        world.setDynamicProperty("dd:version", "1.3.0");
+    if (world.getDynamicProperty("dd:version") === undefined || world.getDynamicProperty("dd:version") !== "1.5.0") {
+
+        //Version set
+        world.setDynamicProperty("dd:version", "1.5.0");
+
+        //Nether variables set
         world.setDynamicProperty("dd:isNetherEnabled", true);
-        world.setDynamicProperty("dd:isEndEnabled", true);
         world.setDynamicProperty("dd:netherMsg", "You are not allowed to enter the Nether.");
-        world.setDynamicProperty("dd:endMsg", "You are not allowed to enter the End.");
         world.setDynamicProperty("dd:netherTimer", 6);
-        world.setDynamicProperty("dd:endTimer", 6);
         world.setDynamicProperty("dd:netherMsgToggle", true);
         world.setDynamicProperty("dd:netherMsgTimer", 2);
+        world.setDynamicProperty("dd:netherTpToggle", true);
+
+        //End variables set
+        world.setDynamicProperty("dd:isEndEnabled", true);
+        world.setDynamicProperty("dd:endMsg", "You are not allowed to enter the End."); 
+        world.setDynamicProperty("dd:endTimer", 6);
         world.setDynamicProperty("dd:endMsgToggle", true);
         world.setDynamicProperty("dd:endMsgTimer", 2);
-        world.setDynamicProperty("dd:netherTpToggle", true);
         world.setDynamicProperty("dd:endTpToggle", true);
-        console.warn("resseting values");
+
+        //Other dimensions variables set
+        world.setDynamicProperty("dd:isODimEnabled", true);
+        world.setDynamicProperty("dd:oDimMsg", "You are not allowed to enter another dimensions.");
+        world.setDynamicProperty("dd:oDimTimer", 6);
+        world.setDynamicProperty("dd:oDimMsgToggle", true);
+        world.setDynamicProperty("dd:oDimMsgTimer", 2);
+        world.setDynamicProperty("dd:oDimTpToggle", true);
+
+        console.warn("Config not found or deprecated, resetting values.");
     }
     ;
 });
@@ -339,6 +276,9 @@ world.afterEvents.playerSpawn.subscribe((eventData) => {
     ;
 });
 world.afterEvents.playerDimensionChange.subscribe((eventData) => {
+
+    ///Player Variables
+
     const player = eventData.player;
     const $from = eventData.fromDimension.id;
     const $fromDim = eventData.fromDimension;
@@ -347,21 +287,64 @@ world.afterEvents.playerDimensionChange.subscribe((eventData) => {
     const $fromy = eventData.fromLocation.y;
     const $fromz = eventData.fromLocation.z;
     const $to = eventData.toDimension.id;
-    let $version = world.getDynamicProperty("dd:version");
+
+    ///Nether Variables
+
+    let $version = world.getDynamicProperty("dd:version"); //!?
     let $netherEnabled = Boolean(world.getDynamicProperty("dd:isNetherEnabled"));
-    let $endEnabled = Boolean(world.getDynamicProperty("dd:isEndEnabled"));
     let $netherMsg = String(world.getDynamicProperty("dd:netherMsg"));
-    let $endMsg = String(world.getDynamicProperty("dd:endMsg"));
-    let $endTimer = Number(world.getDynamicProperty("dd:endTimer"));
     let $netherTimer = Number(world.getDynamicProperty("dd:netherTimer"));
     let $netherMsgTimer = Number(world.getDynamicProperty("dd:netherMsgTimer"));
-    let $endMsgTimer = Number(world.getDynamicProperty("dd:endMsgTimer"));
     let $netherTpToggle = Boolean(world.getDynamicProperty("dd:netherTpToggle"));
-    let $endTpToggle = Boolean(world.getDynamicProperty("dd:endTpToggle"));
     let $netherMsgToggle = Boolean(world.getDynamicProperty("dd:netherMsgToggle"));
+
+    ///End Variables
+
+    let $endEnabled = Boolean(world.getDynamicProperty("dd:isEndEnabled"));
+    let $endMsg = String(world.getDynamicProperty("dd:endMsg"));
+    let $endTimer = Number(world.getDynamicProperty("dd:endTimer"));
+    let $endMsgTimer = Number(world.getDynamicProperty("dd:endMsgTimer"));
+    let $endTpToggle = Boolean(world.getDynamicProperty("dd:endTpToggle"));
     let $endMsgToggle = Boolean(world.getDynamicProperty("dd:endMsgToggle"));
-    player.setDynamicProperty("dd:teleported", true);
+
+    ///Other Dimensions Variables
+
+    let $oDimEnabled = Boolean(world.getDynamicProperty("dd:oDimEnabled"));
+    let $oDimMsg = String(world.getDynamicProperty("dd:oDimMsg"));
+    let $oDimTimer = Number(world.getDynamicProperty("dd:oDimTimer"));
+    let $oDimMsgTimer = Number(world.getDynamicProperty("dd:oDimMsgTimer"));
+    let $oDimTpToggle = Boolean(world.getDynamicProperty("dd:oDimTpToggle"));
+    let $oDimMsgToggle = Boolean(world.getDynamicProperty("dd:oDimMsgToggle"));
+
+    player.setDynamicProperty("dd:teleported", true); //?
+
     if ($from === "minecraft:overworld" && $to === "minecraft:nether" || $to === "minecraft:the_end") {
+
+        //Other dimensions restrictions
+        if ($netherEnabled === true && $to === "minecraft:nether") {
+            eventData.player.inputPermissions.setPermissionCategory(2, false);
+            eventData.player.setGameMode(GameMode.Spectator);
+            eventData.player.setDynamicProperty("dd:isRestricted", true);
+        }
+        ;
+        if ($netherTpToggle === true && $to === "minecraft:nether") {
+            player.setDynamicProperty("dd:isTpPendant", "nether");
+            player.setDynamicProperty("dd:fromLocX", $fromx);
+            player.setDynamicProperty("dd:fromLocY", $fromy);
+            player.setDynamicProperty("dd:fromLocZ", $fromz);
+            system.runTimeout(() => {
+                player.teleport($fromLoc, { dimension: $fromDim });
+            }, $netherTimer * 20);
+        }
+        ;
+        if ($netherMsgToggle === true && $to === "minecraft:nether") {
+            system.runTimeout(() => {
+                eventData.player.onScreenDisplay.setActionBar($netherMsg);
+            }, $netherMsgTimer * 20);
+        }
+        ;
+
+
         // Nether Restrictions
         if ($netherEnabled === true && $to === "minecraft:nether") {
             eventData.player.inputPermissions.setPermissionCategory(2, false);
@@ -385,6 +368,7 @@ world.afterEvents.playerDimensionChange.subscribe((eventData) => {
             }, $netherMsgTimer * 20);
         }
         ;
+
         /// End Restrictions
         if ($endEnabled === true && $to === "minecraft:the_end") {
             eventData.player.inputPermissions.setPermissionCategory(2, false);
