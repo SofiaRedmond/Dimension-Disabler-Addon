@@ -1,7 +1,39 @@
 import { system, world, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, GameMode, PlayerPermissionLevel, Entity, Player, Dimension } from "@minecraft/server";
 import { ActionFormData, CustomForm, MessageBox, MessageFormData, ModalFormData, ObservableBoolean, ObservableString } from "@minecraft/server-ui";
 
-///Function
+///Function and default config
+
+const DEFAULT_CONFIG = {
+    "dd:isNetherEnabled": true,
+    "dd:netherMsg": "You are not allowed to enter the Nether.",
+    "dd:netherTimer": 6,
+    "dd:netherMsgToggle": true,
+    "dd:netherMsgTimer": 2,
+    "dd:netherTpToggle": true,
+
+    "dd:isEndEnabled": true,
+    "dd:endMsg": "You are not allowed to enter the End.",
+    "dd:endTimer": 6,
+    "dd:endMsgToggle": true,
+    "dd:endMsgTimer": 2,
+    "dd:endTpToggle": true,
+
+    "dd:oDimEnabled": true,
+    "dd:oDimMsg": "You are not allowed to enter another dimension.",
+    "dd:oDimTimer": 6,
+    "dd:oDimMsgToggle": true,
+    "dd:oDimMsgTimer": 2,
+    "dd:oDimTpToggle": true
+};
+
+function $FbootConfig() {
+    for (const [key, value] of Object.entries(DEFAULT_CONFIG)) {
+        if (world.getDynamicProperty(key) === undefined) {
+            world.setDynamicProperty(key, value);
+        }
+    }
+};
+
 function $FblockTpChecker($subject: Player, $target: string, $fromx: number, $fromy: number, $fromz: number, $fromDim: Dimension) {
     let $blockCheck1 = world.getDimension("minecraft:overworld").getBlock({ x: $fromx + 1, y: $fromy, z: $fromz })?.type.id;
     let $blockCheck2 = world.getDimension("minecraft:overworld").getBlock({ x: $fromx - 1, y: $fromy, z: $fromz })?.type.id;
@@ -216,6 +248,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
     });
 });
 world.afterEvents.worldLoad.subscribe(() => {
+    /*
     if (world.getDynamicProperty("dd:version") === undefined || world.getDynamicProperty("dd:version") !== "1.5.0") {
 
         //Version set
@@ -246,11 +279,12 @@ world.afterEvents.worldLoad.subscribe(() => {
         world.setDynamicProperty("dd:oDimTpToggle", true);
 
         console.warn("Config not found or deprecated, resetting values.");
-    }
-    ;
+    }*/
+   $FbootConfig();
+   console.warn("Configuration initialized.")
 });
 world.afterEvents.playerSpawn.subscribe((eventData) => {
-    if (eventData.player.getDynamicProperty("dd:teleported") === "nether" || "end") {
+    if (eventData.player.getDynamicProperty("dd:teleported") === "nether" || "end" || "other") {
         let $resCheck = eventData.player.getDynamicProperty("dd:isRestricted");
         let $tpPendantCheck = eventData.player.getDynamicProperty("dd:isTpPendant");
         let $posx = Number(eventData.player.getDynamicProperty("dd:fromLocX"));
@@ -270,6 +304,10 @@ world.afterEvents.playerSpawn.subscribe((eventData) => {
             system.runTimeout(() => {
                 $FblockTpChecker(eventData.player, "minecraft:end_portal_frame", $posx, $posy, $posz, $dim);
             }, 5);
+        }
+        ;
+        if ($tpPendantCheck === "other" && world.getDynamicProperty("dd:oDimTpToggle") === true) {
+            eventData.player.teleport({ x: $posx, y: $posy, z: $posz }, { dimension: $dim });
         }
         ;
     }
@@ -316,31 +354,31 @@ world.afterEvents.playerDimensionChange.subscribe((eventData) => {
     let $oDimTpToggle = Boolean(world.getDynamicProperty("dd:oDimTpToggle"));
     let $oDimMsgToggle = Boolean(world.getDynamicProperty("dd:oDimMsgToggle"));
 
-    player.setDynamicProperty("dd:teleported", true); //?
+    //player.setDynamicProperty("dd:teleported", true); //?
 
-    if ($from === "minecraft:overworld" && $to === "minecraft:nether" || $to === "minecraft:the_end") {
+    if ($from === "minecraft:overworld") {
 
         //Other dimensions restrictions
-        if ($netherEnabled === true && $to === "minecraft:nether") {
+        if ($oDimEnabled === true && $to !== "minecraft:nether" || $to !== "minecraft:the_end") {
             eventData.player.inputPermissions.setPermissionCategory(2, false);
             eventData.player.setGameMode(GameMode.Spectator);
             eventData.player.setDynamicProperty("dd:isRestricted", true);
         }
         ;
-        if ($netherTpToggle === true && $to === "minecraft:nether") {
-            player.setDynamicProperty("dd:isTpPendant", "nether");
+        if ($oDimTpToggle === true && $to === "minecraft:nether" || $to !== "minecraft:the_end") {
+            player.setDynamicProperty("dd:isTpPendant", "other");
             player.setDynamicProperty("dd:fromLocX", $fromx);
             player.setDynamicProperty("dd:fromLocY", $fromy);
             player.setDynamicProperty("dd:fromLocZ", $fromz);
             system.runTimeout(() => {
                 player.teleport($fromLoc, { dimension: $fromDim });
-            }, $netherTimer * 20);
+            }, $oDimTimer * 20);
         }
         ;
-        if ($netherMsgToggle === true && $to === "minecraft:nether") {
+        if ($oDimMsgToggle === true && $to !== "minecraft:nether" || $to !== "minecraft:the_end") {
             system.runTimeout(() => {
-                eventData.player.onScreenDisplay.setActionBar($netherMsg);
-            }, $netherMsgTimer * 20);
+                eventData.player.onScreenDisplay.setActionBar($oDimMsg);
+            }, $oDimMsgTimer * 20);
         }
         ;
 
