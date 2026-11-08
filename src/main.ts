@@ -121,82 +121,86 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
 
                 /// NETHER FORM
 
-                let $netherMainToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:isNetherEnabled")), {clientWritable: true});
-                $netherMainToggle.subscribe(()=>{
+                let $netherMainToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:isNetherEnabled")), { clientWritable: true });
+                $netherMainToggle.subscribe(() => {
                     world.setDynamicProperty("dd:isNetherEnabled", $netherMainToggle.getData());
-                    if ($netherMainToggle.getData() === false) {$netherTpToggle.setData(false); 
+                    if ($netherMainToggle.getData() === false) {
+                        $netherTpToggle.setData(false);
                         $netherMsgToggle.setData(false);
-                    }});
+                    }
+                });
 
-                let $netherTpToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:netherTpToggle")), {clientWritable: true});
-                $netherTpToggle.subscribe(()=>{
+                let $netherTpToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:netherTpToggle")), { clientWritable: true });
+                $netherTpToggle.subscribe(() => {
                     world.setDynamicProperty("dd:netherTpToggle", $netherTpToggle.getData());
                 });
-                let $netherTpTime = new ObservableString(String(world.getDynamicProperty("dd:netherTimer")), {clientWritable: true});
-                $netherTpTime.subscribe(()=>{
+                let $netherTpTime = new ObservableString(String(world.getDynamicProperty("dd:netherTimer")), { clientWritable: true });
+                $netherTpTime.subscribe(() => {
                     world.setDynamicProperty("dd:netherTimer", $netherTpTime.getData());
                 });
-                let $netherMsgToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:netherMsgToggle")), {clientWritable: true})
-                $netherMsgToggle.subscribe(()=>{
+                let $netherMsgToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:netherMsgToggle")), { clientWritable: true })
+                $netherMsgToggle.subscribe(() => {
                     world.setDynamicProperty("dd:netherMsgToggle", $netherMsgToggle.getData());
                 });
-                let $netherMsgTimer = new ObservableString(String(world.getDynamicProperty("dd:netherMsgTimer")), {clientWritable: true});
-                $netherMsgTimer.subscribe(()=>{
+                let $netherMsgTimer = new ObservableString(String(world.getDynamicProperty("dd:netherMsgTimer")), { clientWritable: true });
+                $netherMsgTimer.subscribe(() => {
                     world.setDynamicProperty("dd:netherMsgTimer", $netherMsgTimer.getData());
                 });
-                let $netherMsg = new ObservableString(String(world.getDynamicProperty("dd:netherMsg")), {clientWritable: true});
-                $netherMsg.subscribe(()=>{
+                let $netherMsg = new ObservableString(String(world.getDynamicProperty("dd:netherMsg")), { clientWritable: true });
+                $netherMsg.subscribe(() => {
                     world.setDynamicProperty("dd:netherMsg", $netherMsg.getData());
                 });
 
                 let $netherForm = new CustomForm($player, "The Nether settings");
-                $netherForm.toggle("Enable restriction?", $netherMainToggle, {description: "Turns ON/OFF the restriction."});
-                $netherForm.toggle("Enable teleport.", $netherTpToggle, {visible: $netherMainToggle, description: "Enables the teleporting back to the overworld."});
-                $netherForm.textField("Time until teleport:", $netherTpTime, {visible: $netherTpToggle, description: "Time in seconds until the teleport happens."});
-                $netherForm.toggle("Show message.",$netherMsgToggle, {visible: $netherMainToggle, description: "Enables the message to the players who joins the dimension."});
-                $netherForm.textField("Time until show the message:", $netherMsgTimer, {visible: $netherMsgToggle, description: "Time in seconds until the message shows."});
-                $netherForm.textField("Message to show:", $netherMsg, {visible: $netherMsgToggle, description: 'Write the message to show, you can use "§" for text formatting.'});
+                $netherForm.toggle("Enable restriction?", $netherMainToggle, { description: "Turns ON/OFF the restriction." });
+                $netherForm.toggle("Enable teleport.", $netherTpToggle, { visible: $netherMainToggle, description: "Enables the teleporting back to the overworld." });
+                $netherForm.textField("Time until teleport:", $netherTpTime, { visible: $netherTpToggle, description: "Time in seconds until the teleport happens." });
+                $netherForm.toggle("Show message.", $netherMsgToggle, { visible: $netherMainToggle, description: "Enables the message to the players who joins the dimension." });
+                $netherForm.textField("Time until show the message:", $netherMsgTimer, { visible: $netherMsgToggle, description: "Time in seconds until the message shows." });
+                $netherForm.textField("Message to show:", $netherMsg, { visible: $netherMsgToggle, description: 'Write the message to show, you can use "§" for text formatting.' });
                 $netherForm.closeButton();
 
                 ///END FORM
 
-                let $endMainToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:isEndEnabled")), {clientWritable: true});
-                $endMainToggle.subscribe(()=>{
+                let $endMainToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:isEndEnabled")), { clientWritable: true });
+                $endMainToggle.subscribe(() => {
                     world.setDynamicProperty("dd:isEndEnabled", $endMainToggle.getData());
-                    if ($endMainToggle.getData() === false) {$endTpToggle.setData(false); 
+                    if ($endMainToggle.getData() === false) {
+                        $endTpToggle.setData(false);
                         $endMsgToggle.setData(false);
-                    }});
+                    }
+                });
 
-                let $endTpToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:endTpToggle")), {clientWritable: true});
-                $endTpToggle.subscribe(()=>{
+                let $endTpToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:endTpToggle")), { clientWritable: true });
+                $endTpToggle.subscribe(() => {
                     world.setDynamicProperty("dd:endTpToggle", $endTpToggle.getData());
                 });
-                let $endTpTime = new ObservableString(String(world.getDynamicProperty("dd:endTimer")), {clientWritable: true});
-                $endTpTime.subscribe(()=>{
+                let $endTpTime = new ObservableString(String(world.getDynamicProperty("dd:endTimer")), { clientWritable: true });
+                $endTpTime.subscribe(() => {
                     world.setDynamicProperty("dd:endTimer", $endTpTime.getData());
                 });
-                let $endMsgToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:endMsgToggle")), {clientWritable: true})
-                $endMsgToggle.subscribe(()=>{
+                let $endMsgToggle = new ObservableBoolean(Boolean(world.getDynamicProperty("dd:endMsgToggle")), { clientWritable: true })
+                $endMsgToggle.subscribe(() => {
                     world.setDynamicProperty("dd:endMsgToggle", $endMsgToggle.getData());
                 });
-                let $endMsgTimer = new ObservableString(String(world.getDynamicProperty("dd:endMsgTimer")), {clientWritable: true});
-                $endMsgTimer.subscribe(()=>{
+                let $endMsgTimer = new ObservableString(String(world.getDynamicProperty("dd:endMsgTimer")), { clientWritable: true });
+                $endMsgTimer.subscribe(() => {
                     world.setDynamicProperty("dd:endMsgTimer", $endMsgTimer.getData());
                 });
-                let $endMsg = new ObservableString(String(world.getDynamicProperty("dd:endMsg")), {clientWritable: true});
-                $endMsg.subscribe(()=>{
+                let $endMsg = new ObservableString(String(world.getDynamicProperty("dd:endMsg")), { clientWritable: true });
+                $endMsg.subscribe(() => {
                     world.setDynamicProperty("dd:endMsg", $endMsg.getData());
                 });
 
                 let $endForm = new CustomForm($player, "The End settings");
-                $endForm.toggle("Enable restriction?", $endMainToggle, {description: "Turns ON/OFF the restriction."});
-                $endForm.toggle("Enable teleport.", $endTpToggle, {visible: $endMainToggle, description: "Enables the teleporting back to the overworld."});
-                $endForm.textField("Time until teleport:", $endTpTime, {visible: $endTpToggle, description: "Time in seconds until the teleport happens."});
-                $endForm.toggle("Show message.",$endMsgToggle, {visible: $endMainToggle, description: "Enables the message to the players who joins the dimension."});
-                $endForm.textField("Time until show the message:", $endMsgTimer, {visible: $endMsgToggle, description: "Time in seconds until the message shows."});
-                $endForm.textField("Message to show:", $endMsg, {visible: $endMsgToggle, description: 'Write the message to show, you can use "§" for text formatting.'});
+                $endForm.toggle("Enable restriction?", $endMainToggle, { description: "Turns ON/OFF the restriction." });
+                $endForm.toggle("Enable teleport.", $endTpToggle, { visible: $endMainToggle, description: "Enables the teleporting back to the overworld." });
+                $endForm.textField("Time until teleport:", $endTpTime, { visible: $endTpToggle, description: "Time in seconds until the teleport happens." });
+                $endForm.toggle("Show message.", $endMsgToggle, { visible: $endMainToggle, description: "Enables the message to the players who joins the dimension." });
+                $endForm.textField("Time until show the message:", $endMsgTimer, { visible: $endMsgToggle, description: "Time in seconds until the message shows." });
+                $endForm.textField("Message to show:", $endMsg, { visible: $endMsgToggle, description: 'Write the message to show, you can use "§" for text formatting.' });
                 $endForm.closeButton();
-            
+
                 /// OTHER DIMENSIONS FORM
 
                 ///STATUS FORM
@@ -213,7 +217,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
                 $statusForm.divider();
                 $statusForm.label(
                     "End: " + world.getDynamicProperty("dd:isEndEnabled") + "\n"
-                     + "Teleport: " + world.getDynamicProperty("dd:endTpToggle") + "\n"
+                    + "Teleport: " + world.getDynamicProperty("dd:endTpToggle") + "\n"
                     + "Teleport timer: " + world.getDynamicProperty("dd:endTimer") + " seconds." + "\n"
                     + "Message: " + world.getDynamicProperty("dd:endMsg") + "\n"
                     + "Message timer: " + world.getDynamicProperty("dd:endMsgTimer") + " seconds."
@@ -225,17 +229,17 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
                 );
 
                 /// MAIN FORM
-                
+
                 let $newform = new CustomForm($player, "Dimension Disabler");
                 $newform.label("Select an option:");
                 $newform.divider();
-                $newform.button("The Nether.", ()=>{$newform.close(); system.runTimeout(()=>{$netherForm.show().then(()=>{$newform.show()})}, 1)});
-                $newform.button("The End.", ()=>{$newform.close(); system.runTimeout(()=>{$endForm.show().then(()=>{$newform.show()})}, 1)});
-                $newform.button("Other dimensions. (Soon..)", (()=>{}));
-                $newform.button("Status.", ()=>{$newform.close(); system.runTimeout(()=>{$statusForm.show().then(()=>{$newform.show()})}, 1)});
+                $newform.button("The Nether.", () => { $newform.close(); system.runTimeout(() => { $netherForm.show().then(() => { $newform.show() }) }, 1) });
+                $newform.button("The End.", () => { $newform.close(); system.runTimeout(() => { $endForm.show().then(() => { $newform.show() }) }, 1) });
+                $newform.button("Other dimensions. (Soon..)", (() => { }));
+                $newform.button("Status.", () => { $newform.close(); system.runTimeout(() => { $statusForm.show().then(() => { $newform.show() }) }, 1) });
                 $newform.divider();
                 $newform.show();
-                
+
             });
         }
         else {
@@ -280,8 +284,8 @@ world.afterEvents.worldLoad.subscribe(() => {
 
         console.warn("Config not found or deprecated, resetting values.");
     }*/
-   $FbootConfig();
-   console.warn("Configuration initialized.")
+    $FbootConfig();
+    console.warn("Configuration initialized.")
 });
 world.afterEvents.playerSpawn.subscribe((eventData) => {
     if (eventData.player.getDynamicProperty("dd:teleported") === "nether" || "end" || "other") {
@@ -315,7 +319,7 @@ world.afterEvents.playerSpawn.subscribe((eventData) => {
 });
 world.afterEvents.playerDimensionChange.subscribe((eventData) => {
 
-    ///Player Variables
+    ///Player and world variables
 
     const player = eventData.player;
     const $from = eventData.fromDimension.id;
@@ -325,10 +329,16 @@ world.afterEvents.playerDimensionChange.subscribe((eventData) => {
     const $fromy = eventData.fromLocation.y;
     const $fromz = eventData.fromLocation.z;
     const $to = eventData.toDimension.id;
+    const $spawnPointx = Number(eventData.player.getSpawnPoint()?.x);
+    const $spawnPointy = Number(eventData.player.getSpawnPoint()?.y);
+    const $spawnPointz = Number(eventData.player.getSpawnPoint()?.z);
+    const $spawnPointDim = eventData.player.getSpawnPoint()?.dimension;
+    const $worldSpawnx = Number(world.getDefaultSpawnLocation().x);
+    const $worldSpawny = Number(world.getDefaultSpawnLocation().y);
+    const $worldSpawnz = Number(world.getDefaultSpawnLocation().z);
 
     ///Nether Variables
 
-    let $version = world.getDynamicProperty("dd:version"); //!?
     let $netherEnabled = Boolean(world.getDynamicProperty("dd:isNetherEnabled"));
     let $netherMsg = String(world.getDynamicProperty("dd:netherMsg"));
     let $netherTimer = Number(world.getDynamicProperty("dd:netherTimer"));
@@ -354,8 +364,6 @@ world.afterEvents.playerDimensionChange.subscribe((eventData) => {
     let $oDimTpToggle = Boolean(world.getDynamicProperty("dd:oDimTpToggle"));
     let $oDimMsgToggle = Boolean(world.getDynamicProperty("dd:oDimMsgToggle"));
 
-    //player.setDynamicProperty("dd:teleported", true); //?
-
     if ($from === "minecraft:overworld") {
 
         //Other dimensions restrictions
@@ -366,13 +374,22 @@ world.afterEvents.playerDimensionChange.subscribe((eventData) => {
         }
         ;
         if ($oDimTpToggle === true && $to === "minecraft:nether" || $to !== "minecraft:the_end") {
+            if (eventData.player.getSpawnPoint()) {
+                player.setDynamicProperty("dd:fromLocX", $spawnPointx);
+                player.setDynamicProperty("dd:fromLocY", $spawnPointy);
+                player.setDynamicProperty("dd:fromLocZ", $spawnPointz);
+                system.runTimeout(() => {
+                    player.teleport({x:$spawnPointx, y:$spawnPointy, z:$spawnPointz}, { dimension: $spawnPointDim });
+                }, $oDimTimer * 20);
+            } {
+                player.setDynamicProperty("dd:fromLocX", $worldSpawnx);
+                player.setDynamicProperty("dd:fromLocY", $worldSpawny);
+                player.setDynamicProperty("dd:fromLocZ", $worldSpawnz);
+                system.runTimeout(() => {
+                    player.teleport({x:$worldSpawnx, y:$worldSpawny, z:$worldSpawnz}, { dimension: world.getDimension("minecraft:overworld")});
+                }, $oDimTimer * 20);
+            };
             player.setDynamicProperty("dd:isTpPendant", "other");
-            player.setDynamicProperty("dd:fromLocX", $fromx);
-            player.setDynamicProperty("dd:fromLocY", $fromy);
-            player.setDynamicProperty("dd:fromLocZ", $fromz);
-            system.runTimeout(() => {
-                player.teleport($fromLoc, { dimension: $fromDim });
-            }, $oDimTimer * 20);
         }
         ;
         if ($oDimMsgToggle === true && $to !== "minecraft:nether" || $to !== "minecraft:the_end") {
@@ -381,7 +398,6 @@ world.afterEvents.playerDimensionChange.subscribe((eventData) => {
             }, $oDimMsgTimer * 20);
         }
         ;
-
 
         // Nether Restrictions
         if ($netherEnabled === true && $to === "minecraft:nether") {
