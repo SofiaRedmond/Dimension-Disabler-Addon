@@ -888,8 +888,7 @@ world.afterEvents.playerDimensionChange.subscribe((eventData) => {
     }
   }
   if (
-    ($to === "minecraft:overworld" && $from === "minecraft:nether") ||
-    $from === "minecraft:the_end"
+    $to === "minecraft:overworld"
   ) {
     eventData.player.inputPermissions.setPermissionCategory(2, true);
     eventData.player.setGameMode(GameMode.Survival);
